@@ -70,6 +70,7 @@ a{color:#ffe58a}
     <li>用 Canva 做簡報 5～10 頁</li>
     <li>分組的班一組交一個連結，其他人自己交一個</li>
     <li>分享時一定要選「可以評論」（看下面的動畫）</li>
+    <li>交出後只有同一台裝置能換連結，別人改不了</li>
   </ul>
 </div>
 
@@ -124,6 +125,17 @@ async function 連線(參){
   return j;
 }
 let 校 = null, 選 = null;
+// 防護（教師 2026-12-25）：這台裝置的識別碼，交過後只有同一台能重送
+function 裝置碼(){
+  let k = null;
+  try { k = localStorage.getItem('交作業裝置'); } catch(e) {}
+  if (!k) {
+    k = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('交作業裝置', k); } catch(e) {}
+  }
+  return k;
+}
+const 本機碼 = 裝置碼();
 const 讀 = () => { try { return JSON.parse(localStorage.getItem(鍵)) || {}; } catch(e) { return {}; } };
 const 寫 = v => { try { localStorage.setItem(鍵, JSON.stringify(v)); return true; } catch(e) { return false; } };
 
@@ -158,7 +170,7 @@ function 開(){
   $('連結').value = 舊 ? 舊.連結 : '';
   $('訊').className = '訊';
   $('訊').textContent = 舊 ? '已在 ' + 舊.時間 + ' 交過；重新送出會換成新的連結。' : '';
-  if (收件 && 線上已交.has(校 + '|' + 選)) $('訊').textContent = '已經交過；重新送出會換成新的連結。';
+  if (收件 && 線上已交.has(校 + '|' + 選)) $('訊').textContent = '已經交過了。只有原本交件的那台裝置可以換連結，其他情況請告訴仙平老師。';
   $('交').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 $('送').onclick = async () => {
@@ -169,10 +181,15 @@ $('送').onclick = async () => {
     const 我 = 校, 組 = 選;
     $('送').disabled = true; $('訊').className = '訊'; $('訊').textContent = '傳送中……';
     let j = null;
-    try { j = await 連線({action:'add', school:我, unit:組, url:m[0]}); } catch(e) {}
+    try { j = await 連線({action:'add', school:我, unit:組, url:m[0], key:本機碼}); } catch(e) {}
     $('送').disabled = false; 畫();
     if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好了！';
-    else { $('訊').className = '訊 錯'; $('訊').textContent = '沒有送出去，請檢查網路後再按一次。'; }
+    else {
+      $('訊').className = '訊 錯';
+      $('訊').textContent = j && j.錯 === '已交' ? 組 + '已經交過了，這台裝置不能改。要換連結請告訴仙平老師。'
+        : j && j.錯 === '重複' ? '這個連結已經有別人交過了，請貼自己那一份的連結。'
+        : '沒有送出去，請檢查網路後再按一次。';
+    }
     return;
   }
   const 交 = 讀(); 交[校 + 選] = {連結: m[0], 時間: new Date().toLocaleString('zh-TW', {hour12:false, month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'})};
