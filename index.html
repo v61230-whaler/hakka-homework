@@ -70,6 +70,7 @@ a{color:#ffe58a}
     <li>用 Canva 做簡報 5～10 頁</li>
     <li>分組的班一組交一個連結，其他人自己交一個</li>
     <li>分享時一定要選「可以評論」（看下面的動畫）</li>
+    <li><b style="font-size:inherit">交出後要修改，直接改 Canva 簡報就好，不用重交</b>（老師點連結看到的就是最新版）</li>
     <li>交出後只有同一台裝置能換連結，別人改不了</li>
   </ul>
 </div>
@@ -183,7 +184,7 @@ $('送').onclick = async () => {
     let j = null;
     try { j = await 連線({action:'add', school:我, unit:組, url:m[0], key:本機碼}); } catch(e) {}
     $('送').disabled = false; 畫();
-    if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好了！';
+    if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好了！之後要修改，直接改 Canva 簡報就好，不用重交。';
     else {
       $('訊').className = '訊 錯';
       $('訊').textContent = j && j.錯 === '已交' ? 組 + '已經交過了，這台裝置不能改。要換連結請告訴仙平老師。'
