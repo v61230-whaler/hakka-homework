@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>仙平先生个教室 交作業專區</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f4d3a;color:#fff;font:18px/1.6 "GenSenRounded TW","Huninn","PingFang TC",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:30px;margin:0}
+.sub{color:#cfe3d8;font-size:15px}
+.試用{background:#ffd640;color:#3c2800;border-radius:10px;padding:8px 12px;font-size:15px;margin:14px 0}
+h2{font-size:21px;margin:26px 0 10px}
+.作業{background:#fff;color:#1d2b24;border-radius:14px;padding:14px 18px}
+.作業 b{font-size:20px}
+.作業 ul{margin:6px 0 0;padding-left:1.2em}
+.組列{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.組{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid #7fa896;border-radius:14px;padding:10px 14px}
+.組:focus-visible{outline:3px solid #ffd640}
+.組 strong{display:flex;justify-content:space-between;font-size:20px}
+.組 span.名{font-size:17px;color:#e6f1ec}
+.組[aria-pressed=true]{background:#fff;color:#1d2b24;border-color:#ffd640;box-shadow:0 0 0 3px #ffd640}
+.組[aria-pressed=true] span.名{color:#1d2b24}
+.已交{font-size:14px;background:#cdeeb0;color:#1f4a10;border-radius:8px;padding:0 8px}
+input{width:100%;font:inherit;border:0;border-radius:10px;padding:12px 14px}
+button.送{width:100%;font:inherit;font-size:21px;margin-top:10px;border:0;border-radius:12px;padding:12px;background:#ffd640;color:#3c2800;cursor:pointer}
+.訊{min-height:1.6em;margin-top:8px}
+.訊.錯{color:#ffc2b3}
+a{color:#ffe58a}
+.校列{display:flex;flex-wrap:wrap;gap:8px}
+.校{font:inherit;color:#fff;background:none;border:2px solid #7fa896;border-radius:999px;padding:6px 16px;cursor:pointer}
+.校[aria-pressed=true]{background:#fff;color:#1d2b24;border-color:#ffd640;box-shadow:0 0 0 3px #ffd640}
+.教{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;align-items:start}
+.步列{list-style:none;margin:0;padding:0;counter-reset:步;display:grid;gap:8px}
+.步列 button{font:inherit;width:100%;text-align:left;color:#fff;background:none;border:2px solid #7fa896;border-radius:12px;padding:8px 10px;cursor:pointer;counter-increment:步}
+.步列 button::before{content:counter(步);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:#7fa896;color:#fff;margin-right:8px}
+.步列 button[aria-current=step]{background:#fff;color:#1d2b24;border-color:#ffd640}
+.步列 button[aria-current=step]::before{background:#ffd640;color:#3c2800}
+.假{position:relative;background:#f4f4f7;color:#222;border-radius:14px;overflow:hidden;font-size:15px;min-height:290px}
+.假頂{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#1fc3cf,#7a3ff2);color:#fff;padding:8px 12px}
+.鍵分享{background:#fff;color:#222;border-radius:8px;padding:2px 14px}
+.假板{margin:10px 12px 12px auto;width:88%;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;gap:8px;opacity:.15;transition:opacity .4s}
+.假板 small{color:#666}
+.欄{display:flex;justify-content:space-between;border:2px solid #ddd;border-radius:8px;padding:4px 10px}
+.欄 i{font-style:normal}
+.鍵複{background:#8b3dff;color:#fff;text-align:center;border-radius:8px;padding:6px;border:2px solid #8b3dff}
+.後{display:none}
+.假[data-步="2"] .假板,.假[data-步="3"] .假板,.假[data-步="4"] .假板{opacity:1}
+.假[data-步="2"] .欄存 .前,.假[data-步="3"] .欄存 .前,.假[data-步="4"] .欄存 .前,.假[data-步="3"] .欄權 .前,.假[data-步="4"] .欄權 .前{display:none}
+.假[data-步="2"] .欄存 .後,.假[data-步="3"] .欄存 .後,.假[data-步="4"] .欄存 .後,.假[data-步="3"] .欄權 .後,.假[data-步="4"] .欄權 .後{display:inline}
+.假[data-步="4"].點了 .鍵複 .前{display:none}
+.假[data-步="4"].點了 .鍵複 .後{display:inline}
+.假[data-步="1"] .鍵分享,.假[data-步="2"] .欄存,.假[data-步="3"] .欄權,.假[data-步="4"] .鍵複{outline:4px solid #e5332a;outline-offset:2px}
+.指{position:absolute;font-size:34px;left:0;top:0;transition:left .5s,top .5s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.指,.假板{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>仙平先生个教室 交作業專區</h1></header>
+<div class="試用" id="試用">試用版：按送出只會記在這台裝置，老師還收不到。</div>
+
+<div class="作業">
+  <b>期末報告：客語情境應用分析</b>
+  <ul>
+    <li>用 Canva 做簡報 5～10 頁</li>
+    <li>分組的班一組交一個連結，其他人自己交一個</li>
+    <li>分享時一定要選「可以評論」（看下面的動畫）</li>
+  </ul>
+</div>
+
+
+<h2>怎麼分享？照這 4 步</h2>
+<div class="教" id="教">
+  <ol class="步列">
+    <li><button type="button">按右上角「分享」</button></li>
+    <li><button type="button">存取等級選「任何具有此連結者」</button></li>
+    <li><button type="button">權限選「可以評論」</button></li>
+    <li><button type="button">按「複製連結」</button></li>
+  </ol>
+  <div class="假" aria-hidden="true">
+    <div class="假頂"><span>Canva</span><span class="鍵分享">分享</span></div>
+    <div class="假板">
+      <b>分享設計</b>
+      <small>存取等級</small>
+      <div class="欄 欄存"><span class="前">只有你可存取</span><span class="後">任何具有此連結者</span><i>▾</i></div>
+      <div class="欄 欄權"><span class="前">可供檢視</span><span class="後">可以評論</span><i>▾</i></div>
+      <div class="鍵複"><span class="前">複製連結</span><span class="後">✓ 已複製，貼到下面</span></div>
+    </div>
+    <div class="指">👆</div>
+  </div>
+</div>
+
+<h2>1　點你的學校</h2>
+<div class="校列" id="校列"></div>
+
+<div id="人" hidden>
+<h2 id="人題"></h2>
+<div class="組列" id="組列"></div>
+<div class="訊" id="缺" hidden>這一班的名單還沒放上。</div>
+</div>
+
+<div id="交" hidden>
+  <h2 id="交題"></h2>
+  <input id="連結" type="url" inputmode="url" aria-label="Canva 分享連結" placeholder="在這裡貼上 Canva 分享連結">
+  <button class="送" id="送" type="button">送出</button>
+  <div class="訊" id="訊" aria-live="polite"></div>
+</div>
+</main>
+<script>
+const 名單 = {"誠正國中": {"分組": false, "單位": [{"組": "沈○青"}]}, "金湖國中": {"分組": false, "單位": [{"組": "卓○彬"}]}, "石光國中": {"分組": true, "單位": []}, "岡山國中": {"分組": false, "單位": [{"組": "王○葳"}]}, "鼓山高中": {"分組": false, "單位": [{"組": "張○茗"}]}, "屏科實中": {"分組": false, "單位": [{"組": "范○崴"}]}, "木柵高工": {"分組": false, "單位": [{"組": "楊○諺"}, {"組": "陳○廷"}]}, "興大附農": {"分組": false, "單位": [{"組": "洪○喬"}]}, "士林高商": {"分組": false, "單位": [{"組": "官○炘"}]}, "復興高中": {"分組": false, "單位": [{"組": "李○雯"}, {"組": "沈○蓁"}]}, "景興國中": {"分組": false, "單位": [{"組": "盧○福"}]}, "烏日國中": {"分組": false, "單位": [{"組": "鄒○宣"}]}, "內湖國中": {"分組": false, "單位": [{"組": "王○葳"}, {"組": "魏○恩"}]}, "竹崎高中": {"分組": false, "單位": [{"組": "范○珺"}]}, "陽明高中": {"分組": false, "單位": [{"組": "范○卿"}, {"組": "劉○淮"}, {"組": "劉○辰"}]}, "尖石國中": {"分組": false, "單位": [{"組": "戴○臻"}]}, "興福國中": {"分組": false, "單位": [{"組": "賴○禕"}]}, "新屋高中": {"分組": true, "單位": [{"組": "第一組", "組員": ["李○希", "古○融", "田○蓁"]}, {"組": "第二組", "組員": ["范○程", "葉○晧", "胡○慈"]}, {"組": "第三組", "組員": ["蔡○其", "黃○鋒", "魏○謙"]}, {"組": "第四組", "組員": ["袁○暉", "張○凱", "張○泉"]}, {"組": "第五組", "組員": ["徐○禹", "黃○育", "姜○宇"]}, {"組": "第六組", "組員": ["鄧○濬", "蔡○勝", "張○繻"]}, {"組": "第七組", "組員": ["林○安", "張○予"]}]}};
+const 鍵 = '交作業試用', 收件 = 'https://script.google.com/macros/s/AKfycbx8cUovsJCL5f6S20s9ekI87I2thRYDc1QCD2PVTSN9qdUOmxf2_Bg5TtygQO7_alQS/exec';
+const $ = id => document.getElementById(id);
+let 線上已交 = new Set();
+if (收件) $('試用').hidden = true;
+async function 連線(參){
+  const r = await fetch(收件 + (參 ? '?' + new URLSearchParams(參) : ''));
+  const j = await r.json();
+  if (j.已交) 線上已交 = new Set(j.已交);
+  return j;
+}
+let 校 = null, 選 = null;
+const 讀 = () => { try { return JSON.parse(localStorage.getItem(鍵)) || {}; } catch(e) { return {}; } };
+const 寫 = v => { try { localStorage.setItem(鍵, JSON.stringify(v)); return true; } catch(e) { return false; } };
+
+function 鈕(cls, 按下, 做){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = cls; b.setAttribute('aria-pressed', 按下); b.onclick = 做;
+  return b;
+}
+function 畫(){
+  $('校列').replaceChildren(...Object.keys(名單).map(s => {
+    const b = 鈕('校', 校 === s, () => { 校 = s; 選 = null; $('交').hidden = true; 畫(); $('人').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+    b.textContent = s; return b;
+  }));
+  $('人').hidden = !校;
+  if (!校) return;
+  const {分組, 單位} = 名單[校], 交 = 讀();
+  $('人題').textContent = '2　' + 校 + '：' + (分組 ? '點你的組別' : '點你的名字');
+  $('缺').hidden = 單位.length > 0;
+  $('組列').replaceChildren(...單位.map(g => {
+    const b = 鈕('組', 選 === g.組, () => { 選 = g.組; 畫(); 開(); });
+    const 頭 = document.createElement('strong'); 頭.textContent = g.組;
+    if (收件 ? 線上已交.has(校 + '|' + g.組) : 交[校 + g.組]) { const t = document.createElement('span'); t.className = '已交'; t.textContent = '已交'; 頭.append(t); }
+    b.append(頭);
+    if (g.組員) { const 名 = document.createElement('span'); 名.className = '名'; 名.textContent = g.組員.join('、'); b.append(名); }
+    return b;
+  }));
+}
+function 開(){
+  const 舊 = 收件 ? null : 讀()[校 + 選];
+  $('交').hidden = false;
+  $('交題').textContent = '3　' + 選 + '貼上連結';
+  $('連結').value = 舊 ? 舊.連結 : '';
+  $('訊').className = '訊';
+  $('訊').textContent = 舊 ? '已在 ' + 舊.時間 + ' 交過；重新送出會換成新的連結。' : '';
+  if (收件 && 線上已交.has(校 + '|' + 選)) $('訊').textContent = '已經交過；重新送出會換成新的連結。';
+  $('交').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('送').onclick = async () => {
+  const v = $('連結').value.trim();
+  const m = v.match(/https:\/\/(?:www\.)?canva\.(?:com\/design|link)\/\S+/);
+  if (!m) { $('訊').className = '訊 錯'; $('訊').textContent = '這不是 Canva 的分享連結。請照上面的 4 步「複製連結」，再貼一次。'; return; }
+  if (收件) {
+    const 我 = 校, 組 = 選;
+    $('送').disabled = true; $('訊').className = '訊'; $('訊').textContent = '傳送中……';
+    let j = null;
+    try { j = await 連線({action:'add', school:我, unit:組, url:m[0]}); } catch(e) {}
+    $('送').disabled = false; 畫();
+    if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好了！';
+    else { $('訊').className = '訊 錯'; $('訊').textContent = '沒有送出去，請檢查網路後再按一次。'; }
+    return;
+  }
+  const 交 = 讀(); 交[校 + 選] = {連結: m[0], 時間: new Date().toLocaleString('zh-TW', {hour12:false, month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'})};
+  if (!寫(交)) { $('訊').className = '訊 錯'; $('訊').textContent = '這台裝置無法儲存。'; return; }
+  畫(); $('訊').className = '訊'; $('訊').textContent = 選 + '交好了！';
+};
+
+// 分享教學動畫（教師 2026-12-25）：4 步自動輪播，點步驟可停在那一步
+const 假 = document.querySelector('.假'), 步鈕 = [...document.querySelectorAll('.步列 button')];
+const 目標 = ['.鍵分享', '.欄存', '.欄權', '.鍵複'];
+let 步 = 0, 輪 = null, 點時 = null;
+function 演(n){
+  步 = n; 假.dataset.步 = n + 1; 假.classList.remove('點了'); clearTimeout(點時);
+  步鈕.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  const t = 假.querySelector(目標[n]), a = t.getBoundingClientRect(), f = 假.getBoundingClientRect();
+  const 指 = 假.querySelector('.指');
+  指.style.left = (a.left - f.left + a.width * 0.6) + 'px'; 指.style.top = (a.top - f.top + a.height * 0.55) + 'px';
+  if (n === 3) 點時 = setTimeout(() => 假.classList.add('點了'), 900);
+}
+步鈕.forEach((b, i) => b.onclick = () => { clearInterval(輪); 演(i); });
+演(0);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) 輪 = setInterval(() => 演((步 + 1) % 4), 2600);
+畫();
+if (收件) 連線().then(畫).catch(() => {});
+</script>
+</body>
+</html>
