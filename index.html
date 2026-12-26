@@ -62,27 +62,26 @@ a{color:#ffe58a}
 <body>
 <main>
 <header><h1>仙平先生个教室 交作業專區</h1></header>
-<div class="試用" id="試用">試用版：按送出只會記在這台裝置，老師還收不到。</div>
+<div class="試用" id="試用">試用版：撳送出單淨記在這支手機，仙平先生還收毋到。</div>
 
 <div class="作業">
   <b>期末報告：客語情境應用分析</b>
   <ul>
     <li>用 Canva 做簡報 5～10 頁</li>
-    <li>分組的班一組交一個連結，其他人自己交一個</li>
-    <li>分享時一定要選「可以評論」（看下面的動畫）</li>
-    <li><b style="font-size:inherit">交出後要修改，直接改 Canva 簡報就好，不用重交</b>（老師點連結看到的就是最新版）</li>
-    <li>交出後只有同一台裝置能換連結，別人改不了</li>
+    <li>分組个班，一組交一隻連結；其他人各人交一隻</li>
+    <li>分享个時節一定愛擇「可以評論」（看下背个動畫）</li>
+    <li><b style="font-size:inherit">交出去以後愛修改，直接改 Canva 个簡報就好，毋使重交</b>（仙平先生撳連結看到个就係最新版）</li>
   </ul>
 </div>
 
 
-<h2>怎麼分享？照這 4 步</h2>
+<h2>仰般分享？照這 4 步</h2>
 <div class="教" id="教">
   <ol class="步列">
-    <li><button type="button">按右上角「分享」</button></li>
-    <li><button type="button">存取等級選「任何具有此連結者」</button></li>
-    <li><button type="button">權限選「可以評論」</button></li>
-    <li><button type="button">按「複製連結」</button></li>
+    <li><button type="button">撳右上角个「分享」</button></li>
+    <li><button type="button">存取等級擇「任何具有此連結者」</button></li>
+    <li><button type="button">權限擇「可以評論」</button></li>
+    <li><button type="button">撳「複製連結」</button></li>
   </ol>
   <div class="假" aria-hidden="true">
     <div class="假頂"><span>Canva</span><span class="鍵分享">分享</span></div>
@@ -97,18 +96,18 @@ a{color:#ffe58a}
   </div>
 </div>
 
-<h2>1　點你的學校</h2>
+<h2>1　點你个學校</h2>
 <div class="校列" id="校列"></div>
 
 <div id="人" hidden>
 <h2 id="人題"></h2>
 <div class="組列" id="組列"></div>
-<div class="訊" id="缺" hidden>這一班的名單還沒放上。</div>
+<div class="訊" id="缺" hidden>這班个名單還吂放上去。</div>
 </div>
 
 <div id="交" hidden>
   <h2 id="交題"></h2>
-  <input id="連結" type="url" inputmode="url" aria-label="Canva 分享連結" placeholder="在這裡貼上 Canva 分享連結">
+  <input id="連結" type="url" inputmode="url" aria-label="Canva 个分享連結" placeholder="在這位貼上 Canva 分享連結">
   <button class="送" id="送" type="button">送出</button>
   <div class="訊" id="訊" aria-live="polite"></div>
 </div>
@@ -153,12 +152,12 @@ function 畫(){
   $('人').hidden = !校;
   if (!校) return;
   const {分組, 單位} = 名單[校], 交 = 讀();
-  $('人題').textContent = '2　' + 校 + '：' + (分組 ? '點你的組別' : '點你的名字');
+  $('人題').textContent = '2　' + 校 + '：' + (分組 ? '點你个組別' : '點你个名');
   $('缺').hidden = 單位.length > 0;
   $('組列').replaceChildren(...單位.map(g => {
     const b = 鈕('組', 選 === g.組, () => { 選 = g.組; 畫(); 開(); });
     const 頭 = document.createElement('strong'); 頭.textContent = g.組;
-    if (收件 ? 線上已交.has(校 + '|' + g.組) : 交[校 + g.組]) { const t = document.createElement('span'); t.className = '已交'; t.textContent = '已交'; 頭.append(t); }
+    if (收件 ? 線上已交.has(校 + '|' + g.組) : 交[校 + g.組]) { const t = document.createElement('span'); t.className = '已交'; t.textContent = '交咧'; 頭.append(t); }
     b.append(頭);
     if (g.組員) { const 名 = document.createElement('span'); 名.className = '名'; 名.textContent = g.組員.join('、'); b.append(名); }
     return b;
@@ -171,25 +170,25 @@ function 開(){
   $('連結').value = 舊 ? 舊.連結 : '';
   $('訊').className = '訊';
   $('訊').textContent = 舊 ? '已在 ' + 舊.時間 + ' 交過；重新送出會換成新的連結。' : '';
-  if (收件 && 線上已交.has(校 + '|' + 選)) $('訊').textContent = '已經交過了。只有原本交件的那台裝置可以換連結，其他情況請告訴仙平老師。';
+  if (收件 && 線上已交.has(校 + '|' + 選)) $('訊').textContent = '已經交過咧。用交件該支手機也係電腦正做得換連結；無，請摎仙平先生講。';
   $('交').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 $('送').onclick = async () => {
   const v = $('連結').value.trim();
   const m = v.match(/https:\/\/(?:www\.)?canva\.(?:com\/design|link)\/\S+/);
-  if (!m) { $('訊').className = '訊 錯'; $('訊').textContent = '這不是 Canva 的分享連結。請照上面的 4 步「複製連結」，再貼一次。'; return; }
+  if (!m) { $('訊').className = '訊 錯'; $('訊').textContent = '這毋係 Canva 个分享連結。請照上背个 4 步「複製連結」，再貼一擺。'; return; }
   if (收件) {
     const 我 = 校, 組 = 選;
-    $('送').disabled = true; $('訊').className = '訊'; $('訊').textContent = '傳送中……';
+    $('送').disabled = true; $('訊').className = '訊'; $('訊').textContent = '在該傳送……';
     let j = null;
     try { j = await 連線({action:'add', school:我, unit:組, url:m[0], key:本機碼}); } catch(e) {}
     $('送').disabled = false; 畫();
-    if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好了！之後要修改，直接改 Canva 簡報就好，不用重交。';
+    if (j && !j.錯 && 線上已交.has(我 + '|' + 組)) $('訊').textContent = 組 + '交好咧！以後愛修改，直接改 Canva 个簡報就好，毋使重交。';
     else {
       $('訊').className = '訊 錯';
-      $('訊').textContent = j && j.錯 === '已交' ? 組 + '已經交過了，這台裝置不能改。要換連結請告訴仙平老師。'
-        : j && j.錯 === '重複' ? '這個連結已經有別人交過了，請貼自己那一份的連結。'
-        : '沒有送出去，請檢查網路後再按一次。';
+      $('訊').textContent = j && j.錯 === '已交' ? 組 + '已經交過咧，這支手機（電腦）毋做得改。愛換連結，請摎仙平先生講。'
+        : j && j.錯 === '重複' ? '這隻連結有別儕交過咧，請貼你自家該份个連結。'
+        : '無送出去，請檢查網路，再撳一擺。';
     }
     return;
   }
